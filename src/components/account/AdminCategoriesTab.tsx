@@ -28,6 +28,7 @@ const AdminCategoriesTab = () => {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editName, setEditName] = useState("");
   const [editIntro, setEditIntro] = useState("");
+  const [editImageUrl, setEditImageUrl] = useState("");
   const [newName, setNewName] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -57,6 +58,7 @@ const AdminCategoriesTab = () => {
     setEditName(resolveCategoryName(cat, cat.translations, lang));
     // Intro is per language with no fallback here: an empty box means "not written yet".
     setEditIntro(cat.translations.find((row) => row.language === lang)?.intro ?? "");
+    setEditImageUrl(cat.imageUrl ?? "");
   };
 
   const startEdit = (cat: AdminCategory) => {
@@ -81,7 +83,12 @@ const AdminCategoriesTab = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           categoryId: editingId,
-          update: { language: editLanguage, name: editName, intro: editIntro },
+          update: {
+            language: editLanguage,
+            name: editName,
+            intro: editIntro,
+            imageUrl: editImageUrl.trim() || null,
+          },
         }),
       });
       if (!res.ok) {
@@ -189,6 +196,19 @@ const AdminCategoriesTab = () => {
                             />
                             <p className="text-xs text-muted-foreground mt-1">
                               {t("admin_categories.intro_hint")}
+                            </p>
+                          </div>
+                          <div>
+                            <label className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-1.5 block">
+                              {t("admin_categories.image_label")}
+                            </label>
+                            <Input
+                              value={editImageUrl}
+                              onChange={(e) => setEditImageUrl(e.target.value)}
+                              placeholder="https://..."
+                            />
+                            <p className="text-xs text-muted-foreground mt-1">
+                              {t("admin_categories.image_hint")}
                             </p>
                           </div>
                         </div>

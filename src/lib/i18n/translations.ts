@@ -776,6 +776,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "admin_categories.intro_label": "Intro text",
     "admin_categories.intro_hint":
       "Shown under the heading on the category page and used as its meta description when set. Two or three sentences with the words customers search for.",
+    "admin_categories.image_label": "Cover image URL",
+    "admin_categories.image_hint":
+      "Full public URL (e.g. Supabase Storage public object). Leave empty for the placeholder.",
     "blog.all_articles": "All articles",
     "blog.read_more": "Read article",
   },
@@ -1565,6 +1568,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "admin_categories.intro_label": "Texte d'introduction",
     "admin_categories.intro_hint":
       "Affiché sous le titre de la page catégorie et utilisé comme méta-description. Deux ou trois phrases avec les mots que cherchent les clients.",
+    "admin_categories.image_label": "URL de l'image de couverture",
+    "admin_categories.image_hint":
+      "URL publique complète (ex. objet public Supabase Storage). Laisser vide pour le placeholder.",
     "blog.all_articles": "Tous les articles",
     "blog.read_more": "Lire l'article",
   },
@@ -2353,6 +2359,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "admin_categories.intro_label": "Testo introduttivo",
     "admin_categories.intro_hint":
       "Mostrato sotto il titolo della pagina categoria e usato come meta description. Due o tre frasi con le parole che cercano i clienti.",
+    "admin_categories.image_label": "URL immagine di copertina",
+    "admin_categories.image_hint":
+      "URL pubblico completo (es. oggetto pubblico su Supabase Storage). Lascia vuoto per il placeholder.",
     "blog.all_articles": "Tutti gli articoli",
     "blog.read_more": "Leggi l'articolo",
   },
@@ -3145,6 +3154,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "admin_categories.intro_label": "Вступительный текст",
     "admin_categories.intro_hint":
       "Показывается под заголовком страницы категории и используется как мета-описание. Два-три предложения со словами, которые ищут покупатели.",
+    "admin_categories.image_label": "URL обложки",
+    "admin_categories.image_hint":
+      "Полный публичный URL (например, public object в Supabase Storage). Оставьте пустым для заглушки.",
     "blog.all_articles": "Все статьи",
     "blog.read_more": "Читать статью",
   },

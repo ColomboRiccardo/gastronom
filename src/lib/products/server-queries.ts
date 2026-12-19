@@ -464,6 +464,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
         id,
         name,
         slug,
+        image_url,
         category_translations ( language, name${withIntro ? ", intro" : ""} )
       )
     `;
@@ -471,8 +472,20 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
   interface CategoryNestRow {
     category_id: number | null;
     categories:
-      | { id: number; name: string; slug: string; category_translations: CategoryTranslationRow[] | null }
-      | { id: number; name: string; slug: string; category_translations: CategoryTranslationRow[] | null }[]
+      | {
+          id: number;
+          name: string;
+          slug: string;
+          image_url: string | null;
+          category_translations: CategoryTranslationRow[] | null;
+        }
+      | {
+          id: number;
+          name: string;
+          slug: string;
+          image_url: string | null;
+          category_translations: CategoryTranslationRow[] | null;
+        }[]
       | null;
   }
 
@@ -504,6 +517,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
       slug: string;
       name: string;
       count: number;
+      imageUrl: string | null;
       translations: CategoryTranslationRow[];
     }
   >();
@@ -520,6 +534,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
         slug: nest.slug,
         name: nest.name,
         count: 1,
+        imageUrl: nest.image_url ?? null,
         translations: nest.category_translations ?? [],
       });
     }
@@ -531,6 +546,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
       slug: row.slug,
       name: row.name,
       count: row.count,
+      imageUrl: row.imageUrl,
       translations: row.translations as CategorySummary["translations"],
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -663,6 +679,7 @@ export async function fetchAdminProductCategories(): Promise<CategorySummary[]> 
       id,
       name,
       slug,
+      image_url,
       category_translations ( language, name ),
       products ( id )
     `)
@@ -678,6 +695,7 @@ export async function fetchAdminProductCategories(): Promise<CategorySummary[]> 
     name: row.name as string,
     slug: row.slug as string,
     count: Array.isArray(row.products) ? row.products.length : 0,
+    imageUrl: (row.image_url as string | null) ?? null,
     translations: (row.category_translations ?? []) as CategorySummary["translations"],
   }));
 }

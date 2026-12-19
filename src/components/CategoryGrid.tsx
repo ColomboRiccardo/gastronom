@@ -6,6 +6,7 @@ import { PLACEHOLDER_CATEGORY_IMAGE } from "@/lib/products/mappers";
 import { type CategorySummary } from "@/lib/products/types";
 import { useLanguage } from "@/context/LanguageContext";
 import { resolveCategoryName } from "@/lib/products/resolve-copy";
+import { shouldOptimizeImage } from "@/lib/images";
 
 interface CategoryGridProps {
   categories: CategorySummary[];
@@ -37,6 +38,7 @@ const CategoryGrid = ({
     <div className={`${gridClass} ${className}`.trim()}>
       {categories.map((cat) => {
         const label = resolveCategoryName(cat, cat.translations, language);
+        const src = cat.imageUrl || PLACEHOLDER_CATEGORY_IMAGE;
         return (
           <Link
             key={cat.id}
@@ -44,11 +46,12 @@ const CategoryGrid = ({
             className="group relative aspect-square rounded-lg overflow-hidden cursor-pointer border border-border hover:shadow-lg transition-shadow duration-300"
           >
             <Image
-              src={PLACEHOLDER_CATEGORY_IMAGE}
+              src={src}
               alt={label}
               fill
               sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover transition-transform duration-500 group-hover:scale-110"
+              unoptimized={!shouldOptimizeImage(src)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">

@@ -90,6 +90,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
         id,
         name,
         slug,
+        image_url,
         category_translations ( language, name )
       )
     `)
@@ -113,6 +114,7 @@ export async function fetchPublishedCategorySummaries(): Promise<CategorySummary
         slug: nest.slug,
         name: nest.name,
         count: 1,
+        imageUrl: nest.image_url ?? null,
         translations: nest.category_translations ?? [],
       });
     }

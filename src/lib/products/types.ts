@@ -123,6 +123,7 @@ export interface CategorySummary {
   slug: string;
   name: string;
   count: number;
+  imageUrl: string | null;
   translations: CategoryTranslationRow[];
 }
 

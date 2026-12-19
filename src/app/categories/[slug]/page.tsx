@@ -62,6 +62,18 @@ export async function generateMetadata({
       ...openGraphBase(path, locale),
       title: `${name} — Гастроном`,
       description,
+      ...(category.imageUrl
+        ? {
+            images: [
+              {
+                url: category.imageUrl.startsWith("http")
+                  ? category.imageUrl
+                  : absoluteUrl(category.imageUrl),
+                alt: name,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
