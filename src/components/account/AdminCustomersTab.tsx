@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,69 +9,60 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Users, ArrowUpDown, Search } from "lucide-react";
-import CustomerDetailModal, { type CustomerDetail, type CustomerOrder } from "./CustomerDetailModal";
+import CustomerDetailModal from "./CustomerDetailModal";
 import BulkActionBar from "./BulkActionBar";
 import { toast } from "sonner";
 import { useLanguage } from "@/context/LanguageContext";
-
-/* ------------------------------------------------------------------ */
-/*  Mock order history keyed by customer name                          */
-/* ------------------------------------------------------------------ */
-
-const orderHistoryByCustomer: Record<string, CustomerOrder[]> = {
-  "Maria Ivanova": [
-    { id: "ORD-2025-0041", date: "28 Mar 2025", total: "€78.50", status: "Delivered", items: [{ name: "Stolichnaya Vodka", qty: 1, price: "€28.50" }, { name: "Black Caviar 50g", qty: 1, price: "€50.00" }] },
-    { id: "ORD-2025-0037", date: "15 Mar 2025", total: "€34.90", status: "Delivered", items: [{ name: "Kolbasa Moskovskaya", qty: 1, price: "€12.90" }, { name: "Pickled Cucumbers", qty: 2, price: "€7.00" }, { name: "Dried Vobla", qty: 1, price: "€8.00" }] },
-    { id: "ORD-2025-0018", date: "02 Feb 2025", total: "€42.00", status: "Delivered", items: [{ name: "Red Caviar 100g", qty: 1, price: "€42.00" }] },
-  ],
-  "Alexei Petrov": [
-    { id: "ORD-2025-0042", date: "04 Apr 2025", total: "€112.00", status: "Processing", items: [{ name: "Beluga Vodka", qty: 1, price: "€38.00" }, { name: "Black Caviar 50g", qty: 1, price: "€50.00" }, { name: "Pelmeni 500g", qty: 2, price: "€12.00" }] },
-    { id: "ORD-2025-0034", date: "10 Mar 2025", total: "€55.00", status: "Delivered", items: [{ name: "Beluga Vodka", qty: 1, price: "€55.00" }] },
-  ],
-  "Igor Smirnov": [
-    { id: "ORD-2025-0040", date: "25 Mar 2025", total: "€145.20", status: "Shipped", items: [{ name: "Red Caviar 100g", qty: 2, price: "€42.00" }, { name: "Kolbasa Moskovskaya", qty: 1, price: "€12.90" }, { name: "Pickled Cucumbers", qty: 3, price: "€10.50" }, { name: "Matrioshka Set (5pc)", qty: 1, price: "€45.00" }] },
-    { id: "ORD-2025-0033", date: "08 Mar 2025", total: "€89.00", status: "Delivered", items: [{ name: "Black Caviar 50g", qty: 1, price: "€50.00" }, { name: "Dried Vobla", qty: 2, price: "€8.00" }, { name: "Sprats in Oil", qty: 3, price: "€4.90" }] },
-  ],
-  "Olga Kuznetsova": [
-    { id: "ORD-2025-0039", date: "22 Mar 2025", total: "€45.00", status: "Delivered", items: [{ name: "Matrioshka Set (5pc)", qty: 1, price: "€45.00" }] },
-  ],
-  "Dmitri Volkov": [
-    { id: "ORD-2025-0038", date: "20 Mar 2025", total: "€89.90", status: "Delivered", items: [{ name: "Beluga Vodka", qty: 1, price: "€38.00" }, { name: "Red Caviar 100g", qty: 1, price: "€42.00" }, { name: "Sprats in Oil", qty: 2, price: "€4.95" }] },
-  ],
-  "Natasha Romanova": [
-    { id: "ORD-2025-0036", date: "12 Mar 2025", total: "€67.00", status: "Cancelled", items: [{ name: "Black Caviar 50g", qty: 1, price: "€50.00" }, { name: "Pelmeni 500g", qty: 1, price: "€12.00" }, { name: "Sprats in Oil", qty: 1, price: "€5.00" }] },
-  ],
-  "Pavel Morozov": [
-    { id: "ORD-2025-0035", date: "08 Mar 2025", total: "€198.50", status: "Delivered", items: [{ name: "Beluga Vodka", qty: 2, price: "€76.00" }, { name: "Black Caviar 50g", qty: 1, price: "€50.00" }, { name: "Red Caviar 100g", qty: 1, price: "€42.00" }, { name: "Stolichnaya Vodka", qty: 1, price: "€28.50" }] },
-    { id: "ORD-2025-0030", date: "22 Feb 2025", total: "€67.50", status: "Delivered", items: [{ name: "Matrioshka Set (5pc)", qty: 1, price: "€45.00" }, { name: "Pickled Cucumbers", qty: 3, price: "€7.50" }] },
-  ],
-};
-
-/* ------------------------------------------------------------------ */
-/*  Customers data                                                     */
-/* ------------------------------------------------------------------ */
-
-const initialCustomers: CustomerDetail[] = [
-  { id: 1, name: "Maria Ivanova", email: "maria.ivanova@email.com", orders: 12, totalSpent: 854.30, totalSpentDisplay: "€854.30", lastOrder: "2025-03-28", lastOrderDisplay: "28 Mar 2025", status: "Active", phone: "+39 345 678 9012", address: "Via Roma 42, 17025 Loano (SV), Liguria, Italia", paymentMethod: "Visa •••• 4821", recentOrders: ["ORD-2025-0041", "ORD-2025-0037", "ORD-2025-0018"] },
-  { id: 2, name: "Alexei Petrov", email: "alexei.petrov@email.com", orders: 8, totalSpent: 623.00, totalSpentDisplay: "€623.00", lastOrder: "2025-04-04", lastOrderDisplay: "04 Apr 2025", status: "Active", phone: "+39 331 234 5678", address: "Corso Italia 15, 16121 Genova (GE), Liguria, Italia", paymentMethod: "Mastercard •••• 7193", recentOrders: ["ORD-2025-0042", "ORD-2025-0034", "ORD-2025-0028"] },
-  { id: 3, name: "Igor Smirnov", email: "igor.smirnov@email.com", orders: 15, totalSpent: 1240.50, totalSpentDisplay: "€1,240.50", lastOrder: "2025-03-25", lastOrderDisplay: "25 Mar 2025", status: "Active", phone: "+39 347 890 1234", address: "Via Garibaldi 8, 20121 Milano (MI), Lombardia, Italia", paymentMethod: "PayPal (igor.s@email.com)", recentOrders: ["ORD-2025-0040", "ORD-2025-0033", "ORD-2025-0025"] },
-  { id: 4, name: "Olga Kuznetsova", email: "olga.k@email.com", orders: 3, totalSpent: 189.00, totalSpentDisplay: "€189.00", lastOrder: "2025-03-22", lastOrderDisplay: "22 Mar 2025", status: "Active", phone: "+39 320 567 8901", address: "Piazza Duomo 3, 50122 Firenze (FI), Toscana, Italia", paymentMethod: "Visa •••• 3056", recentOrders: ["ORD-2025-0039"] },
-  { id: 5, name: "Dmitri Volkov", email: "d.volkov@email.com", orders: 6, totalSpent: 412.80, totalSpentDisplay: "€412.80", lastOrder: "2025-03-20", lastOrderDisplay: "20 Mar 2025", status: "Active", phone: "+39 338 012 3456", address: "Via Nazionale 120, 00184 Roma (RM), Lazio, Italia", paymentMethod: "Mastercard •••• 9284", recentOrders: ["ORD-2025-0038", "ORD-2025-0031"] },
-  { id: 6, name: "Natasha Romanova", email: "n.romanova@email.com", orders: 2, totalSpent: 134.00, totalSpentDisplay: "€134.00", lastOrder: "2025-03-12", lastOrderDisplay: "12 Mar 2025", status: "Inactive", phone: "+39 349 345 6789", address: "Via Toledo 55, 80134 Napoli (NA), Campania, Italia", paymentMethod: "Visa •••• 6712", recentOrders: ["ORD-2025-0036"] },
-  { id: 7, name: "Pavel Morozov", email: "p.morozov@email.com", orders: 9, totalSpent: 967.50, totalSpentDisplay: "€967.50", lastOrder: "2025-03-08", lastOrderDisplay: "08 Mar 2025", status: "Active", phone: "+39 342 678 9012", address: "Via Mazzini 22, 40124 Bologna (BO), Emilia-Romagna, Italia", paymentMethod: "PayPal (pavel.m@email.com)", recentOrders: ["ORD-2025-0035", "ORD-2025-0030", "ORD-2025-0022"] },
-];
+import {
+  type AdminCustomerUpdate,
+  type CustomerDetail,
+  type CustomerStatus,
+} from "@/lib/customers/types";
 
 type SortKey = "name-asc" | "name-desc" | "orders-desc" | "orders-asc" | "spent-desc" | "spent-asc" | "last-order-desc" | "last-order-asc";
 
+const fill = (template: string, vars: Record<string, string | number>) =>
+  Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, String(v)), template);
+
+async function patchCustomers(ids: string[], update: AdminCustomerUpdate) {
+  const res = await fetch("/api/admin/customers", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids, update }),
+  });
+  return res.ok;
+}
+
 const AdminCustomersTab = () => {
   const { t } = useLanguage();
-  const [customers, setCustomers] = useState(initialCustomers);
+  const [customers, setCustomers] = useState<CustomerDetail[]>([]);
+  const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState("all");
   const [sortBy, setSortBy] = useState<SortKey>("name-asc");
   const [search, setSearch] = useState("");
-  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerDetail | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [startInEdit, setStartInEdit] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/admin/customers");
+      const data = await res.json();
+      setCustomers(data.customers ?? []);
+    } catch {
+      toast.error(t("customers.toast_load_failed"));
+      setCustomers([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
 
   const results = useMemo(() => {
     let list = [...customers];
@@ -94,38 +85,86 @@ const AdminCustomersTab = () => {
     return list;
   }, [customers, statusFilter, sortBy, search]);
 
-  const toggleSelect = (id: number) => {
+  const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
-      next.has(id) ? next.delete(id) : next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
 
-  const openCustomer = (c: CustomerDetail) => {
-    const withOrders: CustomerDetail = {
-      ...c,
-      orderHistory: orderHistoryByCustomer[c.name] || [],
-    };
-    setSelectedCustomer(withOrders);
+  const openCustomer = (c: CustomerDetail, edit = false) => {
+    setSelectedCustomer(c);
+    setStartInEdit(edit);
     setModalOpen(true);
   };
 
-  const bulkStatusChange = (newStatus: string) => {
-    setCustomers((prev) => prev.map((c) => (selectedIds.has(c.id) ? { ...c, status: newStatus } : c)));
-    const statusLabel = newStatus === "Active" ? t("customers.active") : t("customers.inactive");
-    toast.success(
-      t("customers.toast_status_set")
-        .replaceAll("{count}", String(selectedIds.size))
-        .replaceAll("{status}", statusLabel)
-    );
+  const applyLocal = (ids: Set<string> | string[], patch: Partial<CustomerDetail>) => {
+    const idSet = ids instanceof Set ? ids : new Set(ids);
+    setCustomers((prev) => prev.map((c) => (idSet.has(c.id) ? { ...c, ...patch } : c)));
+    setSelectedCustomer((prev) => (prev && idSet.has(prev.id) ? { ...prev, ...patch } : prev));
+  };
+
+  const bulkStatusChange = async (newStatus: string) => {
+    const status = newStatus as CustomerStatus;
+    const ids = [...selectedIds];
+    setSaving(true);
+    const ok = await patchCustomers(ids, { status });
+    setSaving(false);
+    if (!ok) {
+      toast.error(t("customers.toast_save_failed"));
+      return;
+    }
+    applyLocal(selectedIds, { status });
+    const statusLabel = status === "Active" ? t("customers.active") : t("customers.inactive");
+    toast.success(fill(t("customers.toast_status_set"), { count: ids.length, status: statusLabel }));
     setSelectedIds(new Set());
   };
 
-  const bulkDelete = () => {
-    setCustomers((prev) => prev.filter((c) => !selectedIds.has(c.id)));
-    toast.success(t("customers.toast_removed").replaceAll("{count}", String(selectedIds.size)));
+  const bulkClose = async () => {
+    const ids = [...selectedIds];
+    setSaving(true);
+    const ok = await patchCustomers(ids, { status: "Inactive" });
+    setSaving(false);
+    if (!ok) {
+      toast.error(t("customers.toast_save_failed"));
+      return;
+    }
+    applyLocal(selectedIds, { status: "Inactive" });
+    toast.success(fill(t("customers.toast_removed"), { count: ids.length }));
     setSelectedIds(new Set());
+  };
+
+  const saveCustomer = async (id: string, update: AdminCustomerUpdate) => {
+    setSaving(true);
+    const ok = await patchCustomers([id], update);
+    setSaving(false);
+    if (!ok) {
+      toast.error(t("customers.toast_save_failed"));
+      return false;
+    }
+    applyLocal([id], {
+      ...(update.name !== undefined ? { name: update.name } : {}),
+      ...(update.phone !== undefined ? { phone: update.phone ?? "" } : {}),
+      ...(update.address !== undefined ? { address: update.address ?? "" } : {}),
+      ...(update.status !== undefined ? { status: update.status } : {}),
+    });
+    toast.success(t("customers.toast_saved"));
+    return true;
+  };
+
+  const closeAccount = async (id: string) => {
+    setSaving(true);
+    const ok = await patchCustomers([id], { status: "Inactive" });
+    setSaving(false);
+    if (!ok) {
+      toast.error(t("customers.toast_save_failed"));
+      return;
+    }
+    applyLocal([id], { status: "Inactive" });
+    toast.success(t("customers.toast_account_closed"));
+    setModalOpen(false);
   };
 
   const statusLabel = (status: string) =>
@@ -186,12 +225,15 @@ const AdminCustomersTab = () => {
                 { value: "Active", label: t("customers.active") },
                 { value: "Inactive", label: t("customers.inactive") },
               ],
-              onSelect: bulkStatusChange,
+              onSelect: (value) => void bulkStatusChange(value),
             }}
-            onBulkDelete={bulkDelete}
+            onBulkDelete={() => void bulkClose()}
+            disabled={saving}
           />
 
-          {results.length === 0 ? (
+          {loading ? (
+            <p className="text-sm text-muted-foreground py-8 text-center">{t("common.loading")}</p>
+          ) : results.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <p className="font-medium">{t("customers.no_results")}</p>
               <p className="text-sm mt-1">{t("customers.no_results_hint")}</p>
@@ -259,7 +301,7 @@ const AdminCustomersTab = () => {
                           </Badge>
                         </div>
                         <div className="flex justify-between text-sm mt-1">
-                          <span className="text-muted-foreground">{t("customers.orders_count").replaceAll("{count}", String(c.orders))}</span>
+                          <span className="text-muted-foreground">{fill(t("customers.orders_count"), { count: c.orders })}</span>
                           <span className="font-semibold">{c.totalSpentDisplay}</span>
                         </div>
                       </div>
@@ -273,15 +315,17 @@ const AdminCustomersTab = () => {
       </Card>
 
       <CustomerDetailModal
+        key={`${selectedCustomer?.id ?? "none"}-${startInEdit ? "edit" : "view"}-${modalOpen ? "open" : "closed"}`}
         customer={selectedCustomer}
         open={modalOpen}
-        onOpenChange={setModalOpen}
-        onEditCustomer={(id) => toast.info(t("customers.toast_edit").replaceAll("{id}", String(id)))}
-        onCloseAccount={(id) => {
-          setCustomers((prev) => prev.map((c) => c.id === id ? { ...c, status: "Inactive" } : c));
-          toast.success(t("customers.toast_account_closed"));
-          setModalOpen(false);
+        onOpenChange={(open) => {
+          setModalOpen(open);
+          if (!open) setStartInEdit(false);
         }}
+        startInEdit={startInEdit}
+        saving={saving}
+        onSaveCustomer={saveCustomer}
+        onCloseAccount={(id) => void closeAccount(id)}
       />
     </>
   );

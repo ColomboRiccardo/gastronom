@@ -79,6 +79,11 @@ export const AuthProvider = ({
       if (error) return { ok: false, error: error.message };
 
       const currentUser = await fetchCurrentUser();
+      if (!currentUser) {
+        await supabase.auth.signOut();
+        setUser(null);
+        return { ok: false, error: "This account is closed. Contact the shop if you need access." };
+      }
       setUser(currentUser);
       return { ok: true };
     },

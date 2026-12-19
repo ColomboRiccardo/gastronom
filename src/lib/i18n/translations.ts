@@ -178,6 +178,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "customers.toast_removed": "{count} customers removed",
     "customers.toast_account_closed": "Account closed",
     "customers.toast_edit": "Edit customer #{id}",
+    "customers.toast_load_failed": "Failed to load customers",
+    "customers.toast_save_failed": "Failed to save customer",
+    "customers.toast_saved": "Customer saved",
 
     "bulk.selected_of": "of {total} selected",
     "bulk.select_all": "Select All",
@@ -962,6 +965,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "customers.toast_removed": "{count} clients supprimés",
     "customers.toast_account_closed": "Compte fermé",
     "customers.toast_edit": "Modifier le client #{id}",
+    "customers.toast_load_failed": "Échec du chargement des clients",
+    "customers.toast_save_failed": "Échec de l'enregistrement du client",
+    "customers.toast_saved": "Client enregistré",
 
     "bulk.selected_of": "sur {total} sélectionné(s)",
     "bulk.select_all": "Tout sélectionner",
@@ -1754,6 +1760,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "customers.toast_removed": "{count} clienti rimossi",
     "customers.toast_account_closed": "Account chiuso",
     "customers.toast_edit": "Modifica cliente #{id}",
+    "customers.toast_load_failed": "Impossibile caricare i clienti",
+    "customers.toast_save_failed": "Impossibile salvare il cliente",
+    "customers.toast_saved": "Cliente salvato",
 
     "bulk.selected_of": "di {total} selezionati",
     "bulk.select_all": "Seleziona tutto",
@@ -2545,6 +2554,9 @@ export const translations: Record<Language, Record<string, string>> = {
     "customers.toast_removed": "{count} клиентов удалено",
     "customers.toast_account_closed": "Аккаунт закрыт",
     "customers.toast_edit": "Редактировать клиента #{id}",
+    "customers.toast_load_failed": "Не удалось загрузить клиентов",
+    "customers.toast_save_failed": "Не удалось сохранить клиента",
+    "customers.toast_saved": "Клиент сохранён",
 
     "bulk.selected_of": "из {total} выбрано",
     "bulk.select_all": "Выбрать все",
