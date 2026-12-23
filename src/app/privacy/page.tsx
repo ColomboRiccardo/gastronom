@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPageShell title="Privacy Policy" updatedAt="26 July 2026">
+    <LegalPageShell title="Privacy Policy" updatedAt="21 December 2026">
       <LegalSection title="1. Who we are">
         <p>
           This website is operated by <strong className="text-foreground">Gastronom</strong> (the
@@ -50,6 +50,13 @@ export default function PrivacyPage() {
             are signed in.
           </li>
           <li>
+            <strong className="text-foreground">Analytics data:</strong> if you allow analytics
+            cookies, Google Analytics 4 (loaded through Google Tag Manager) may collect usage data
+            such as pages visited, device/browser information, and approximate location derived
+            from IP address. We configure tracking URLs to drop fragments and sensitive query
+            values such as payment session IDs and authentication codes.
+          </li>
+          <li>
             <strong className="text-foreground">Communications:</strong> emails about orders
             (confirmation, status updates, modification proposals).
           </li>
@@ -71,8 +78,9 @@ export default function PrivacyPage() {
             security, fraud prevention, improving service reliability.
           </li>
           <li>
-            <strong className="text-foreground">Consent (Art. 6(1)(a)):</strong> optional cookies
-            (analytics/marketing) and any future newsletter signup.
+            <strong className="text-foreground">Consent (Art. 6(1)(a)):</strong> optional cookies,
+            including Google Analytics loaded only after analytics consent, optional language
+            storage, and any future newsletter or advertising tools.
           </li>
         </ul>
       </LegalSection>
@@ -95,6 +103,11 @@ export default function PrivacyPage() {
             <strong className="text-foreground">Hosting / CDN</strong> — e.g. Vercel for serving
             the website.
           </li>
+          <li>
+            <strong className="text-foreground">Google</strong> — Google Tag Manager and Google
+            Analytics 4, only after you allow analytics cookies. Advertising products are not
+            enabled in the current setup.
+          </li>
         </ul>
         <p>
           We do not sell your personal data. We only share what is needed for each provider to
@@ -116,6 +129,11 @@ export default function PrivacyPage() {
           <li>
             <strong className="text-foreground">Cookie consent choice:</strong> stored in your
             browser until you clear site data or change preferences.
+          </li>
+          <li>
+            <strong className="text-foreground">Analytics data:</strong> retained according to the
+            Google Analytics property settings. Those retention periods are not hard-coded in this
+            website and should be confirmed by the shop owner in Google Analytics.
           </li>
           <li>
             <strong className="text-foreground">Support emails:</strong> as long as needed to
@@ -142,11 +160,12 @@ export default function PrivacyPage() {
 
       <LegalSection title="7. Cookies">
         <p>
-          Details about cookie categories and how to manage them are in our{" "}
+          Details about cookie categories, Google Analytics, and how to withdraw consent are in our{" "}
           <a href="/cookies" className="text-primary hover:underline">
             Cookie Policy
           </a>
-          .
+          . You can withdraw optional consent at any time from the cookie preferences control in
+          the footer or account settings. Withdrawal does not affect login, cart, or checkout.
         </p>
       </LegalSection>
 
