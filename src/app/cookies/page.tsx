@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPageShell title="Cookie Policy" updatedAt="26 July 2026">
+    <LegalPageShell title="Cookie Policy" updatedAt="21 December 2026">
       <LegalSection title="1. What cookies are">
         <p>
           Cookies are small text files stored on your device. We also use similar storage such as
@@ -41,21 +41,27 @@ export default function CookiesPage() {
               </tr>
               <tr className="border-b border-border/60 align-top">
                 <td className="py-2 pr-3 text-foreground">Preferences</td>
-                <td className="py-2 pr-3">Remember UI preferences such as language.</td>
+                <td className="py-2 pr-3">
+                  Remember the language you chose across visits. Changing language still works for
+                  the current visit without this consent. Localized URLs do not depend on it.
+                </td>
                 <td className="py-2">Yes</td>
               </tr>
               <tr className="border-b border-border/60 align-top">
                 <td className="py-2 pr-3 text-foreground">Analytics</td>
                 <td className="py-2 pr-3">
-                  Measure traffic and improve the site. No analytics script is loaded unless you
-                  allow this category.
+                  Measure traffic and improve the site with Google Analytics 4, loaded through
+                  Google Tag Manager. No analytics script, analytics cookie, or Google tracking
+                  request is made unless you allow this category.
                 </td>
                 <td className="py-2">Yes</td>
               </tr>
               <tr className="align-top">
                 <td className="py-2 pr-3 text-foreground">Marketing</td>
                 <td className="py-2 pr-3">
-                  Promotional tracking or newsletters if enabled later. Off by default.
+                  Reserved for promotional tracking or newsletters if those tools are added later.
+                  Advertising tags are not loaded on this shop today, even if you allow this
+                  category. Off by default.
                 </td>
                 <td className="py-2">Yes</td>
               </tr>
@@ -73,6 +79,15 @@ export default function CookiesPage() {
           You can also clear cookies and site data in your browser settings. That will reset your
           consent choice and may sign you out.
         </p>
+        <p>
+          If you withdraw analytics consent, we update Google Consent Mode so analytics storage is
+          denied, stop sending further analytics events, and remove Google Analytics cookies we can
+          reach from this site (including <code className="text-foreground">_ga</code>,{" "}
+          <code className="text-foreground">_ga_*</code>, <code className="text-foreground">_gid</code>{" "}
+          and <code className="text-foreground">_gat</code>). The page then reloads so previously
+          loaded Google scripts stop running. Login, cart, and checkout keep working. You can grant
+          analytics consent again later.
+        </p>
       </LegalSection>
 
       <LegalSection title="4. Third parties">
@@ -81,14 +96,23 @@ export default function CookiesPage() {
           sessions are handled by Supabase. Those providers may set their own technical cookies
           needed to provide the service.
         </p>
+        <p>
+          If you allow analytics, Google Tag Manager loads the Google Analytics 4 tag for this
+          shop. Google may then set analytics cookies and receive usage data such as pages viewed.
+          We do not load Google Tag Manager, Google Analytics, or Google advertising tags before
+          analytics consent. We also do not install a separate Google Analytics script alongside
+          Tag Manager.
+        </p>
       </LegalSection>
 
       <LegalSection title="5. Retention and updates">
         <p>
           Necessary cookies last for the session or as long as required to keep you signed in and
-          protect the shop. Preference cookies remember your language and consent choice until you
-          clear them or change settings. If we add analytics or marketing tools later, we will only
-          load them after you opt in, and we will update this page to name those tools.
+          protect the shop. Your consent choice is stored in the browser until you clear site data
+          or change settings. Language is remembered across visits only if you allow preferences.
+          Google Analytics cookie lifetimes follow the settings of the Analytics property; we do
+          not set those durations in this website. If we add marketing tools later, we will only
+          load them after the matching consent, and we will update this page to name those tools.
         </p>
         <p>
           We may revise this Cookie Policy when our practices or the law change. The date at the top

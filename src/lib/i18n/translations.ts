@@ -545,10 +545,10 @@ export const translations: Record<Language, Record<string, string>> = {
       "Remember language and display choices to improve your browsing experience.",
     "cookies.cat_analytics": "Analytics",
     "cookies.cat_analytics_desc":
-      "Help us understand how the shop is used. No analytics scripts load without this.",
+      "Help us understand how the shop is used with Google Analytics. Google Tag Manager and Analytics load only if you allow this.",
     "cookies.cat_marketing": "Marketing",
     "cookies.cat_marketing_desc":
-      "Used for promotional emails or ads if we add them later. Off by default.",
+      "Reserved for future promotional emails or advertising. No advertising scripts load on the shop today. Off by default.",
     "cookies.cancel": "Cancel",
     "cookies.save": "Save preferences",
     "cookies.policy": "Cookie Policy",
@@ -1336,10 +1336,10 @@ export const translations: Record<Language, Record<string, string>> = {
       "Mémoriser la langue et les choix d'affichage pour améliorer votre navigation.",
     "cookies.cat_analytics": "Analytique",
     "cookies.cat_analytics_desc":
-      "Nous aider à comprendre comment la boutique est utilisée. Aucun script d'analyse ne se charge sans cela.",
+      "Nous aider à comprendre comment la boutique est utilisée avec Google Analytics. Google Tag Manager et Analytics ne se chargent que si vous l'autorisez.",
     "cookies.cat_marketing": "Marketing",
     "cookies.cat_marketing_desc":
-      "Utilisé pour des e-mails promotionnels ou des publicités si nous les ajoutons plus tard. Désactivé par défaut.",
+      "Réservé à de futurs e-mails promotionnels ou publicités. Aucun script publicitaire ne se charge aujourd'hui. Désactivé par défaut.",
     "cookies.cancel": "Annuler",
     "cookies.save": "Enregistrer les préférences",
     "cookies.policy": "Politique des cookies",
@@ -2130,10 +2130,10 @@ export const translations: Record<Language, Record<string, string>> = {
       "Ricorda lingua e scelte di visualizzazione per migliorare la navigazione.",
     "cookies.cat_analytics": "Analitica",
     "cookies.cat_analytics_desc":
-      "Ci aiuta a capire come viene usato il negozio. Nessuno script analitico viene caricato senza questo consenso.",
+      "Ci aiuta a capire come viene usato il negozio con Google Analytics. Google Tag Manager e Analytics si caricano solo se lo consenti.",
     "cookies.cat_marketing": "Marketing",
     "cookies.cat_marketing_desc":
-      "Usato per email promozionali o annunci se li aggiungeremo in futuro. Disattivato di default.",
+      "Riservato a future email promozionali o pubblicità. Oggi nessuno script pubblicitario viene caricato. Disattivato di default.",
     "cookies.cancel": "Annulla",
     "cookies.save": "Salva preferenze",
     "cookies.policy": "Cookie policy",
@@ -2928,10 +2928,10 @@ export const translations: Record<Language, Record<string, string>> = {
       "Запоминают язык и параметры отображения для удобной навигации.",
     "cookies.cat_analytics": "Аналитика",
     "cookies.cat_analytics_desc":
-      "Помогают понять, как используют магазин. Без этого согласия аналитические скрипты не загружаются.",
+      "Помогают понять, как используют магазин, с помощью Google Analytics. Google Tag Manager и Analytics загружаются только с вашего согласия.",
     "cookies.cat_marketing": "Маркетинг",
     "cookies.cat_marketing_desc":
-      "Для рекламных писем или объявлений, если мы добавим их позже. По умолчанию выключено.",
+      "Зарезервировано для будущих рекламных писем или объявлений. Сейчас рекламные скрипты не загружаются. По умолчанию выключено.",
     "cookies.cancel": "Отмена",
     "cookies.save": "Сохранить настройки",
     "cookies.policy": "Политика cookie",

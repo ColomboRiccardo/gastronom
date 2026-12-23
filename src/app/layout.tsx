@@ -6,6 +6,7 @@ import { getServerTranslator } from "@/lib/i18n/server";
 import { OG_LOCALES } from "@/lib/i18n/locale-path";
 import { SUPPORTED_LANGUAGES } from "@/lib/i18n/translate";
 import { getSiteUrl } from "@/lib/seo/site";
+import { getGtmPublicConfig } from "@/lib/analytics/config";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -51,11 +52,17 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const [user, { locale }] = await Promise.all([getAuthenticatedUser(), getServerTranslator()]);
+  const gtm = getGtmPublicConfig();
 
   return (
     <html lang={locale} className={`${playfair.variable} ${sourceSans.variable}`}>
       <body>
-        <Providers initialUser={user} initialLanguage={locale}>
+        <Providers
+          initialUser={user}
+          initialLanguage={locale}
+          gtmEnabled={gtm.enabled}
+          gtmId={gtm.containerId}
+        >
           {children}
         </Providers>
       </body>

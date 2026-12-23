@@ -17,6 +17,7 @@ import {
   type TranslateVars,
 } from "@/lib/i18n/translate";
 import { localizePath, splitLocaleFromPath } from "@/lib/i18n/locale-path";
+import { hasCookieConsent } from "@/lib/cookies/has-consent";
 
 export type { Language, TranslateVars };
 
@@ -61,15 +62,38 @@ const listeners = new Set<() => void>();
 function subscribeStored(listener: () => void) {
   listeners.add(listener);
   window.addEventListener("storage", listener);
+  window.addEventListener("gastronom:cookie-consent", listener);
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", listener);
+    window.removeEventListener("gastronom:cookie-consent", listener);
   };
 }
 
-function writeStoredLanguage(lang: Language) {
-  localStorage.setItem(STORAGE_KEY, lang);
+function notifyLanguageListeners() {
   listeners.forEach((listener) => listener());
+}
+
+function canPersistLanguage(): boolean {
+  return hasCookieConsent("preferences");
+}
+
+function readPersistedLanguage(): string | null {
+  if (!canPersistLanguage()) return null;
+  return localStorage.getItem(STORAGE_KEY);
+}
+
+function writeStoredLanguage(lang: Language) {
+  if (!canPersistLanguage()) return;
+  localStorage.setItem(STORAGE_KEY, lang);
+  notifyLanguageListeners();
+}
+
+function clearStoredLanguage() {
+  if (typeof window === "undefined") return;
+  if (!window.localStorage.getItem(STORAGE_KEY)) return;
+  window.localStorage.removeItem(STORAGE_KEY);
+  notifyLanguageListeners();
 }
 
 export const LanguageProvider = ({ children, initialLanguage = "en" }: LanguageProviderProps) => {
@@ -79,22 +103,40 @@ export const LanguageProvider = ({ children, initialLanguage = "en" }: LanguageP
 
   const stored = useSyncExternalStore(
     subscribeStored,
-    () => localStorage.getItem(STORAGE_KEY),
+    readPersistedLanguage,
     () => null,
   );
 
   // The URL wins when it carries a locale; otherwise the saved preference, then
-  // whatever the server rendered with.
+  // whatever the server rendered with. Saved preference is ignored without
+  // optional preferences consent.
   const language: Language = urlLocale ?? (isLanguage(stored) ? stored : initialLanguage);
 
-  // Landing on a prefixed URL updates the preference. Keyed on the URL alone:
-  // reacting to `stored` as well would write the old locale back while the
-  // navigation triggered by setLanguage is still in flight.
+  // Landing on a prefixed URL updates the preference only when the visitor
+  // allowed optional preference storage. Keyed on the URL alone: reacting to
+  // `stored` as well would write the old locale back while the navigation
+  // triggered by setLanguage is still in flight.
   useEffect(() => {
+    if (!canPersistLanguage()) {
+      clearStoredLanguage();
+      return;
+    }
     if (urlLocale) {
       writeStoredLanguage(urlLocale);
     }
   }, [urlLocale]);
+
+  useEffect(() => {
+    const onConsent = () => {
+      if (!canPersistLanguage()) {
+        clearStoredLanguage();
+        return;
+      }
+      writeStoredLanguage(language);
+    };
+    window.addEventListener("gastronom:cookie-consent", onConsent);
+    return () => window.removeEventListener("gastronom:cookie-consent", onConsent);
+  }, [language]);
 
   // Root layout is not re-rendered on client navigation, so keep <html lang> in sync here.
   useEffect(() => {
@@ -131,11 +173,15 @@ export const useLanguage = () => {
 };
 
 /**
- * Reads the stored language outside React, for code paths that need to send it
- * to the server (checkout) before any provider is in scope.
+ * Reads the language outside React, for code paths that need to send it to the
+ * server (checkout) before any provider is in scope. The URL prefix wins.
+ * Persisted language is used only with optional preferences consent.
  */
 export function readStoredLanguage(): Language {
   if (typeof window === "undefined") return "en";
+  const { urlLocale } = splitLocaleFromPath(window.location.pathname);
+  if (urlLocale) return urlLocale;
+  if (!canPersistLanguage()) return "en";
   const saved = window.localStorage.getItem(STORAGE_KEY);
   return isLanguage(saved) ? saved : "en";
 }

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:analytics": "node --experimental-strip-types --import ./scripts/register-analytics-tests.mjs --test src/lib/analytics/config.test.ts src/lib/analytics/consent.test.ts src/lib/analytics/sanitize-url.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
