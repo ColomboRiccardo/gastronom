@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ if eq .Data.language "it" }}it{{ else if eq .Data.language "fr" }}fr{{ else if eq .Data.language "ru" }}ru{{ else }}en{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;padding:0;background-color:#f8f6f1;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8f6f1;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+          <tr>
+            <td align="center" style="padding-bottom:24px;">
+              <a href="https://www.gastronomsanremo.com" style="font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:28px;font-weight:700;letter-spacing:1px;color:#931f1f;text-decoration:none;">ГАСТРОНОМ</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#ffffff;border:1px solid #e0d9d1;border-top:4px solid #cf9b17;border-radius:8px;padding:36px 32px;font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;color:#2c2421;">
+              <h1 style="margin:0 0 16px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:24px;line-height:1.3;font-weight:700;color:#2c2421;">
+                {{ if eq .Data.language "it" }}Conferma la tua email{{ else if eq .Data.language "fr" }}Confirmez votre adresse e-mail{{ else if eq .Data.language "ru" }}Подтвердите ваш email{{ else }}Confirm your email{{ end }}
+              </h1>
+              <p style="margin:0 0 28px;">
+                {{ if eq .Data.language "it" }}Grazie per esserti registrato su Gastronom. Conferma il tuo indirizzo email per attivare l'account e iniziare a fare acquisti.{{ else if eq .Data.language "fr" }}Merci de vous être inscrit sur Gastronom. Confirmez votre adresse e-mail pour activer votre compte et commencer vos achats.{{ else if eq .Data.language "ru" }}Спасибо за регистрацию в Гастрономе. Подтвердите адрес электронной почты, чтобы активировать аккаунт и начать покупки.{{ else }}Thanks for signing up to Gastronom. Confirm your email address to activate your account and start shopping.{{ end }}
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px;">
+                <tr>
+                  <td style="background-color:#931f1f;border-radius:6px;">
+                    <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 28px;font-weight:600;color:#f8f6f1;text-decoration:none;">{{ if eq .Data.language "it" }}Conferma email{{ else if eq .Data.language "fr" }}Confirmer l'adresse{{ else if eq .Data.language "ru" }}Подтвердить email{{ else }}Confirm email{{ end }}</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 4px;font-size:13px;color:#7e6f67;">
+                {{ if eq .Data.language "it" }}Se il pulsante non funziona, copia questo link nel browser:{{ else if eq .Data.language "fr" }}Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :{{ else if eq .Data.language "ru" }}Если кнопка не работает, скопируйте эту ссылку в браузер:{{ else }}If the button doesn't work, copy this link into your browser:{{ end }}
+              </p>
+              <p style="margin:0 0 24px;font-size:13px;word-break:break-all;">
+                <a href="{{ .ConfirmationURL }}" style="color:#931f1f;">{{ .ConfirmationURL }}</a>
+              </p>
+              <p style="margin:0;padding-top:20px;border-top:1px solid #e0d9d1;font-size:13px;color:#7e6f67;">
+                {{ if eq .Data.language "it" }}Non hai creato tu questo account? Puoi ignorare questa email.{{ else if eq .Data.language "fr" }}Vous n'avez pas créé ce compte ? Vous pouvez ignorer cet e-mail.{{ else if eq .Data.language "ru" }}Не создавали аккаунт? Просто проигнорируйте это письмо.{{ else }}Didn't create this account? You can ignore this email.{{ end }}
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding-top:24px;font-family:'Source Sans 3','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6;color:#7e6f67;">
+              Gastronom &middot; Via Nuvoloni 13, 18038 Sanremo (IM)<br>
+              <a href="https://www.gastronomsanremo.com" style="color:#7e6f67;">www.gastronomsanremo.com</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{{ if eq .Data.language "it" }}Conferma il tuo account Gastronom{{ else if eq .Data.language "fr" }}Confirmez votre compte Gastronom{{ else if eq .Data.language "ru" }}Подтвердите аккаунт в Гастрономе{{ else }}Confirm your Gastronom account{{ end }}

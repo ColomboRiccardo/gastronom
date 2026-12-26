@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { UserPlus, Mail, Lock, Eye, EyeOff, User } from "lucide-react";
+import { UserPlus, MailCheck, Mail, Lock, Eye, EyeOff, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useAuth } from "@/context/AuthContext";
@@ -15,7 +15,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function SignupPageClient() {
   const { signup } = useAuth();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -24,6 +24,7 @@ export default function SignupPageClient() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [confirmationSentTo, setConfirmationSentTo] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,9 +42,12 @@ export default function SignupPageClient() {
       return;
     }
     setLoading(true);
-    const result = await signup(name, email, password);
+    const result = await signup(name, email, password, language);
     setLoading(false);
-    if (result.ok) {
+    if (result.ok && result.needsEmailConfirmation) {
+      setConfirmationSentTo(email);
+      window.scrollTo({ top: 0 });
+    } else if (result.ok) {
       router.replace("/");
       router.refresh();
     } else {
@@ -69,6 +73,25 @@ export default function SignupPageClient() {
 
       <section className="py-12">
         <div className="container mx-auto px-4 max-w-md">
+          {confirmationSentTo ? (
+          <Card className="border-border">
+            <CardHeader className="text-center pb-4">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                <MailCheck className="w-7 h-7 text-primary" />
+              </div>
+              <CardTitle className="font-display text-2xl">{t("auth.confirm_email_title")}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4 text-center text-sm" role="status">
+              <p className="text-foreground break-words">
+                {t("auth.confirm_email_body", { email: confirmationSentTo })}
+              </p>
+              <p className="text-muted-foreground">{t("auth.confirm_email_hint")}</p>
+              <Link href="/login" className="inline-block text-primary font-semibold hover:underline">
+                {t("auth.back_login")}
+              </Link>
+            </CardContent>
+          </Card>
+          ) : (
           <Card className="border-border">
             <CardHeader className="text-center pb-4">
               <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
@@ -146,6 +169,7 @@ export default function SignupPageClient() {
               </p>
             </CardContent>
           </Card>
+          )}
         </div>
       </section>
 

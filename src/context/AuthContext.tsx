@@ -11,13 +11,19 @@ import {
 } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { type AppUser } from "@/lib/auth/types";
+import { type Language } from "@/lib/i18n/translate";
 
 interface AuthContextType {
   user: AppUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  signup: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  signup: (
+    name: string,
+    email: string,
+    password: string,
+    language: Language,
+  ) => Promise<{ ok: boolean; error?: string; needsEmailConfirmation?: boolean }>;
   logout: () => Promise<void>;
 }
 
@@ -91,14 +97,16 @@ export const AuthProvider = ({
   );
 
   const signup = useCallback(
-    async (name: string, email: string, password: string) => {
-      const { error } = await supabase.auth.signUp({
+    async (name: string, email: string, password: string, language: Language) => {
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { name } },
+        // The Supabase email templates read `language` to pick their wording.
+        options: { data: { name, language } },
       });
       if (error) return { ok: false, error: error.message };
-      return { ok: true };
+      // Supabase only returns a session when no email confirmation is required.
+      return { ok: true, needsEmailConfirmation: !data.session };
     },
     [supabase],
   );

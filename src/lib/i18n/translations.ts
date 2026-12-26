@@ -573,6 +573,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "auth.confirm_password": "Confirm Password",
     "auth.signup_button": "Create Account",
     "auth.signing_up": "Creating account...",
+    "auth.confirm_email_title": "Check your email",
+    "auth.confirm_email_body":
+      "We sent a confirmation link to {email}. Click it to activate your account.",
+    "auth.confirm_email_hint":
+      "Can't find it? Check your spam folder. If you already have an account with this email, sign in instead.",
     "auth.have_account": "Already have an account?",
     "auth.login_link": "Sign in",
     "auth.password_mismatch": "Passwords do not match.",
@@ -1366,6 +1371,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "auth.confirm_password": "Confirmer le mot de passe",
     "auth.signup_button": "Créer un compte",
     "auth.signing_up": "Création du compte...",
+    "auth.confirm_email_title": "Consultez vos e-mails",
+    "auth.confirm_email_body":
+      "Nous avons envoyé un lien de confirmation à {email}. Cliquez dessus pour activer votre compte.",
+    "auth.confirm_email_hint":
+      "Vous ne le trouvez pas ? Vérifiez vos spams. Si vous avez déjà un compte avec cette adresse, connectez-vous.",
     "auth.have_account": "Vous avez déjà un compte ?",
     "auth.login_link": "Se connecter",
     "auth.password_mismatch": "Les mots de passe ne correspondent pas.",
@@ -2160,6 +2170,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "auth.confirm_password": "Conferma password",
     "auth.signup_button": "Crea account",
     "auth.signing_up": "Creazione account...",
+    "auth.confirm_email_title": "Controlla la tua email",
+    "auth.confirm_email_body":
+      "Abbiamo inviato un link di conferma a {email}. Cliccalo per attivare il tuo account.",
+    "auth.confirm_email_hint":
+      "Non la trovi? Controlla la cartella spam. Se hai già un account con questa email, accedi.",
     "auth.have_account": "Hai già un account?",
     "auth.login_link": "Accedi",
     "auth.password_mismatch": "Le password non coincidono.",
@@ -2958,6 +2973,11 @@ export const translations: Record<Language, Record<string, string>> = {
     "auth.confirm_password": "Подтвердите пароль",
     "auth.signup_button": "Создать аккаунт",
     "auth.signing_up": "Создание аккаунта...",
+    "auth.confirm_email_title": "Проверьте почту",
+    "auth.confirm_email_body":
+      "Мы отправили ссылку для подтверждения на {email}. Перейдите по ней, чтобы активировать аккаунт.",
+    "auth.confirm_email_hint":
+      "Не нашли письмо? Проверьте папку «Спам». Если у вас уже есть аккаунт с этим адресом, войдите в него.",
     "auth.have_account": "Уже есть аккаунт?",
     "auth.login_link": "Войти",
     "auth.password_mismatch": "Пароли не совпадают.",
